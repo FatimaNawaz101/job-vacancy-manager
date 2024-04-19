@@ -3,9 +3,11 @@ Implements interaction with the end user and drives the application logic
 """
 import JobVacancy
 import ContractJobVacancy
+import persistVacancy
 class JobVacancyApp:
     def main(self):
         # Update the class definition as per the instructions in the print document
+        persistance_helper=persistVacancy.PersistVacancy("vacancies.json")
         self.job_vacancies=[]#empty list which will contain objects of job vcanacy and contract job vacancy class
         while True:
             try:
@@ -25,6 +27,8 @@ class JobVacancyApp:
                 elif choice==4:#exit from loop
                     print("Exiting...")
                     exit()
+                persistance_helper.save_book_records(self.job_vacancies)
+                
             except Exception as ex:
                 print("An unexpected error occurred!")
                 print(ex)
@@ -40,7 +44,7 @@ class JobVacancyApp:
 
     def create_contract_vacancy(self):
         j_code=input("Enter the job code: ")
-        position=input("Enter the position for the regular vacancy: ")
+        position=input("Enter the position for the contract vacancy: ")
         min_qual=input("Enter the minimum qualification required: ")
         sal_offer=int(input("Enter the salary offered: "))
         con_duration=int(input("Enter the duration of contract: "))

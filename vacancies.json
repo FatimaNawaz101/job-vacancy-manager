@@ -1,0 +1,15 @@
+[
+  {
+    "job_code": "101",
+    "position": "manager",
+    "minimum_qualifications": "diploma",
+    "salary_offered": 10000
+  },
+  {
+    "job_code": "133",
+    "position": "janitor",
+    "minimum_qualifications": "diploma",
+    "salary_offered": 4000,
+    "contract_duration": 12
+  }
+]

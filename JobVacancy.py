@@ -3,12 +3,12 @@ Implements the general (base) class for a job vacancy
 """
 
 class JobVacancy:
-    def __init__(self,job_code:str,position:str,mininum_qualifications:str,salary_offered:int):
+    def __init__(self,job_code:str,position:str,minimum_qualifications:str,salary_offered:int):
         if not job_code or job_code.strip()=="":
             raise ValueError("Job code cannot be blank")
         self.job_code = job_code
-        self.position = position.title()
-        self.set_minimum_qualifications(mininum_qualifications)
+        self.position = position
+        self.set_minimum_qualifications(minimum_qualifications)
         self.salary_offered = salary_offered
 
     def get_job_code(self):
