@@ -53,7 +53,7 @@ class JobVacancyApp:
         print(f"A contract job vacancy instance has been created for position {position.title()} with a minimum qualification requirement of {min_qual.title()} at salary ${sal_offer} for {con_duration} months/years")
 
     def show_vacancy_details(self):
-        job_code=int(input("Enter the code for the job vacancy you are looking for: "))
+        job_code=input("Enter the code for the job vacancy you are looking for: ")
         for vacObj in self.job_vacancies:
             if job_code==vacObj.get_job_code():
                 print(vacObj)
