@@ -7,7 +7,7 @@ class JobVacancy:
         if not job_code or job_code.strip()=="":
             raise ValueError("Job code cannot be blank")
         self.job_code = job_code
-        self.position = position
+        self.position = position.title()
         self.set_minimum_qualifications(mininum_qualifications)
         self.salary_offered = salary_offered
 
@@ -26,7 +26,6 @@ class JobVacancy:
     def __str__(self) -> str:
         return f"Job code:{self.get_job_code()}, Postion:{self.position}, Minimum qualifications:{self.get_minimum_qualifications()}, Salary offered:{self.salary_offered}"
         
-
     def compute_total_compensation(self):
         health_benefit=self.salary_offered*0.1
         travel_benefit=self.salary_offered*0.05
